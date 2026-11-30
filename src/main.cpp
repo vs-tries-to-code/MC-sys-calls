@@ -1,6 +1,7 @@
 #include "loader.h"
 #include "model.h"
 #include "scoring.h"
+#include "evaluate.h"
 #include <vector>
 #include <iostream>
 
@@ -52,12 +53,15 @@ int main(){
     
     double target = 0.05;
     double threshold = findThreshold(halfA, target);
+    typewiseDetection(attack, threshold);
     
     cout << "Threshold: " << threshold << endl;
     cout << "Half A flagged (should be close to " << target << "): "
          << fractionBelow(halfA, threshold) << endl;
     cout << "False alarm rate (Half B): " << fractionBelow(halfB, threshold) << endl;
     cout << "Detection rate (attack):   " << fractionBelow(attackScores, threshold) << endl;
+
+    ROCValues(validationScores, attackScores, "results/roc_order1.csv");
     
     return 0;
 }
