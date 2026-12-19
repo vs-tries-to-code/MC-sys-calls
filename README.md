@@ -63,9 +63,9 @@ The model is a first-order Markov chain: the next call depends only on the curre
 - [x] First-order transition counting and smoothed probabilities
 - [x] Verified: every row of the matrix sums to 1
 - [x] Trace scoring (average log-probability per transition)
-- [ ] Threshold selection on validation data
-- [ ] Evaluation: detection rate and false alarm rate, per attack type
-- [ ] CSV output and ROC plot
+- [x] Threshold selection on validation data
+- [x] Evaluation: detection rate and false alarm rate, per attack type
+- [x] CSV output and ROC plot
 - [ ] Higher-order chains (hash map storage, backoff to lower orders)
 
 ## Planned evaluation
