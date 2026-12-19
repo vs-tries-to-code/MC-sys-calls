@@ -114,3 +114,50 @@ double fractionBelow(const vector<double> &scores, double threshold){
 
     return num/scores.size();
 }
+
+map<string, vector<double>> scoresByType(const vector<Trace> &attackTraces){
+    map<string, vector<double>> grouped;
+
+    for(int i = 0; i < attackTraces.size(); i++){
+        if(attackTraces[i].calls.size() < 2){
+            continue;
+        }
+
+        string type = getAttackType(attackTraces[i].folder);
+        grouped[type].push_back(scoreTrace(attackTraces[i]));
+    }
+
+    return grouped;
+}
+
+void ROCValuesByType(const vector<double> &normalScores,
+                     const map<string, vector<double>> &attackByType,
+                     string csvPath){
+
+    vector<double> sorted = normalScores;
+    sort(sorted.begin(), sorted.end());
+
+    ofstream out(csvPath);
+    if(!out.is_open()){
+        cout << "Could not open " << csvPath << endl;
+        return;
+    }
+
+    out << "threshold,false_alarm_rate";
+    for(const auto &entry : attackByType){
+        out << "," << entry.first;
+    }
+    out << endl;
+
+    for(int i = 0; i < sorted.size(); i++){
+        double threshold = sorted[i];
+
+        out << threshold << "," << fractionBelow(sorted, threshold);
+
+        for(const auto &entry : attackByType){
+            out << "," << fractionBelow(entry.second, threshold);
+        }
+        out << endl;
+    }
+}
+
