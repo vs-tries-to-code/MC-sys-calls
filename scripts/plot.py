@@ -13,7 +13,7 @@ def plotROC(csvPath, imagePath):
    data = pd.read_csv(csvPath)
 
    for column in data.columns[2:]:
-       plt.plot(data["false_alarm_rate"], column, label=column)
+       plt.plot(data["false_alarm_rate"], data[column], label=column)
    plt.plot([0, 1], [0, 1], linestyle="--", color="gray", label="random guessing")
 
    plt.xlabel("False alarm rate")
