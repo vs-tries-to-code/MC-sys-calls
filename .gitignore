@@ -69,3 +69,9 @@ Testing/
 
 #data files
 data/
+
+#result files
+results/
+
+#python venv
+*.venv
